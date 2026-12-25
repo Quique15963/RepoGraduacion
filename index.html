@@ -1,77 +1,1041 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#6d4c8d">
-  <title>¡Felicidades, graduada!</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171027">
+<meta name="description" content="Una celebración especial para una amiga extraordinaria. BTS, Taehyung y dos grandes logros.">
+
+<title>For You, My Purple Star 💜</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --dark: #171027;
+    --deep: #241638;
+    --purple: #7045a0;
+    --violet: #9873c5;
+    --lavender: #d7c0f4;
+    --light: #f5effb;
+    --white: #fffaff;
+    --gold: #e7c77c;
+    --text: #453653;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* FONDOS ANIMADOS */
+
+#stars, #confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#stars {
+    z-index: 0;
+}
+
+#confetti {
+    z-index: 100;
+}
+
+.hero, main, footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+
+    background:
+      radial-gradient(ellipse at 50% 40%,
+      #69458d 0%,
+      #38234f 45%,
+      #171027 100%);
+}
+
+.hero::before {
+    content: "✦";
+    position: absolute;
+    top: 12%;
+    left: 12%;
+    color: var(--gold);
+    font-size: 45px;
+    animation: twinkle 2s infinite alternate;
+}
+
+.hero::after {
+    content: "✧";
+    position: absolute;
+    bottom: 13%;
+    right: 12%;
+    color: var(--lavender);
+    font-size: 60px;
+    animation: twinkle 3s infinite alternate;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: fadeUp 1.5s ease both;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid #c5a6e6;
+    border-radius: 30px;
+    color: #e5d3f8;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 9vw, 85px);
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--lavender);
+    font-style: italic;
+}
+
+.hero-subtitle {
+    color: #e6d9f2;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 600px;
+    margin: 25px auto;
+    font-weight: 300;
+}
+
+.hero-decoration {
+    font-size: 35px;
+    margin: 25px 0;
+}
+
+.borahae {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-style: italic;
+    color: var(--lavender);
+    letter-spacing: 3px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 32px;
+    border-radius: 40px;
+    background: var(--lavender);
+    color: var(--deep);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* ELEMENTOS GENERALES */
+
+.container {
+    width: min(1050px, 90%);
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    padding: 85px 15px 45px;
+}
+
+.section-heading .eyebrow-text {
+    color: var(--purple);
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 44px);
+    color: var(--deep);
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: #82748e;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* TARJETAS DE GRADUACIÓN */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding-bottom: 85px;
+}
+
+.card {
+    padding: 40px 30px;
+    text-align: center;
+    background: var(--white);
+    border-radius: 25px;
+    border: 1px solid #e7d9f1;
+    box-shadow: 0 15px 40px #39204c12;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px #39204c20;
+}
+
+.card-icon {
+    width: 85px;
+    height: 85px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: #eee3f8;
+    color: var(--purple);
+}
+
+.card-icon svg {
+    width: 43px;
+    height: 43px;
+}
+
+.card-number {
+    font-size: 10px;
+    color: var(--violet);
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--deep);
+    margin: 13px 0 20px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #796e83;
+    line-height: 2.1;
+}
+
+.card .highlight {
+    display: block;
+    margin-top: 22px;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* MENSAJE PRINCIPAL */
+
+.message {
+    padding: 90px 22px;
+    text-align: center;
+    color: white;
+    background:
+      radial-gradient(circle at top right, #76519b, transparent 50%),
+      linear-gradient(135deg, #38244f, #1b132a);
+}
+
+.message-inner {
+    max-width: 760px;
+    margin: auto;
+}
+
+.message-decoration {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 45px);
+    margin: 25px 0;
+}
+
+.message p {
+    font-size: 14px;
+    line-height: 2.3;
+    font-weight: 300;
+    color: #e9dff1;
+}
+
+/* TAEHYUNG / V */
+
+.v-section {
+    position: relative;
+    padding: 85px 20px;
+    text-align: center;
+    background:
+      radial-gradient(circle at center, #e7dcf4, #f5effb 75%);
+    overflow: hidden;
+}
+
+.v-section::before {
+    content: "V";
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 280px;
+    font-weight: 700;
+    color: #7955a0;
+    opacity: .045;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.v-content {
+    position: relative;
+    max-width: 700px;
+    margin: auto;
+}
+
+.v-symbol {
+    width: 85px;
+    height: 85px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid #b79bd3;
+    border-radius: 50%;
+    color: var(--purple);
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-style: italic;
+    box-shadow: 0 0 30px #a78acb40;
+}
+
+.v-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep);
+    font-size: 35px;
+    margin: 25px 0 15px;
+}
+
+.v-section p {
+    font-size: 13px;
+    line-height: 2.1;
+    color: #786a85;
+}
+
+/* PIED PIPER */
+
+.song-section {
+    padding: 85px 20px;
+    background: var(--dark);
+    color: white;
+    text-align: center;
+}
+
+.song-card {
+    max-width: 650px;
+    margin: auto;
+    padding: 40px 25px;
+    border-radius: 25px;
+    border: 1px solid #795b9b;
+    background:
+      linear-gradient(145deg, #38264e, #21162f);
+    box-shadow: 0 15px 50px #00000030;
+}
+
+.song-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.song-icon {
+    font-size: 48px;
+    margin: 25px 0;
+}
+
+.song-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--lavender);
+    font-size: clamp(30px, 5vw, 42px);
+    font-style: italic;
+}
+
+.song-card h3 {
+    color: #e9dff1;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    margin-top: 10px;
+}
+
+.song-card p {
+    max-width: 480px;
+    margin: 25px auto;
+    font-size: 13px;
+    line-height: 2.1;
+    color: #d5c7e1;
+}
+
+.song-divider {
+    color: var(--gold);
+    letter-spacing: 8px;
+    margin-top: 25px;
+}
+
+/* SIETE ESTRELLAS */
+
+.seven-section {
+    text-align: center;
+    padding: 75px 20px;
+    background: #eee5f7;
+}
+
+.seven-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--deep);
+}
+
+.seven-section p {
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 13px;
+    color: #786b85;
+    line-height: 2;
+}
+
+.stars-row {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 25px);
+    margin: 30px auto;
+    color: var(--purple);
+    font-size: clamp(22px, 5vw, 36px);
+}
+
+.stars-row span {
+    animation: twinkle 1.5s infinite alternate;
+}
+
+.stars-row span:nth-child(even) {
+    animation-delay: .5s;
+}
+
+/* FRASE INSPIRADORA */
+
+.quote {
+    padding: 90px 25px;
+    background: var(--white);
+    text-align: center;
+}
+
+.quote blockquote {
+    max-width: 720px;
+    margin: auto;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(24px, 4vw, 36px);
+    line-height: 1.6;
+    color: var(--purple);
+}
+
+.quote cite {
+    display: block;
+    color: #a487b9;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* MENSAJE SORPRESA */
+
+.surprise {
+    padding: 85px 20px;
+    text-align: center;
+    background: #e8ddf3;
+}
+
+.surprise h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--deep);
+}
+
+.surprise > p {
+    font-size: 13px;
+    color: #786b85;
+    margin: 15px 0 25px;
+}
+
+.surprise button {
+    border: none;
+    background: var(--purple);
+    color: white;
+    border-radius: 35px;
+    padding: 15px 30px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.surprise button:hover {
+    background: var(--deep);
+    transform: scale(1.04);
+}
+
+.hidden-message {
+    max-width: 650px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin: auto;
+    padding: 0 25px;
+    border-radius: 20px;
+    background: white;
+    transition: .8s ease;
+}
+
+.hidden-message.show {
+    max-height: 500px;
+    opacity: 1;
+    padding: 35px 25px;
+    margin-top: 30px;
+}
+
+.hidden-message p {
+    font-size: 13px;
+    color: #675476;
+    line-height: 2.2;
+}
+
+/* FIRMA */
+
+.signature {
+    padding: 75px 20px;
+    text-align: center;
+    color: white;
+    background: var(--dark);
+}
+
+.signature p {
+    color: #cbb9dc;
+    font-size: 13px;
+}
+
+.signature h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--lavender);
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 20px 0;
+}
+
+.signature .heart {
+    font-size: 28px;
+    margin: 20px 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: #100b18;
+    padding: 25px 15px;
+    text-align: center;
+    color: #b8a9c8;
+    font-size: 11px;
+    line-height: 2.2;
+}
+
+/* ANIMACIONES */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .35;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 95svh;
+    }
+
+    .section-heading {
+        padding-top: 65px;
+    }
+
+    .message {
+        padding: 70px 23px;
+    }
+
+    .card {
+        padding: 35px 24px;
+    }
+
+    .song-card {
+        padding: 35px 20px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
 </head>
+
 <body>
-  <div class="sparkle sparkle-one">✦</div>
-  <div class="sparkle sparkle-two">✧</div>
-  <main class="page">
-    <nav class="topline"><span>UN LOGRO, MIL POSIBILIDADES</span><span class="topline-star">✦</span></nav>
 
-    <section class="hero">
-      <p class="eyebrow">HOY CELEBRAMOS TU ESFUERZO</p>
-      <h1>¡Lo lograste!</h1>
-      <p class="intro">Dos grandes metas, una historia de constancia y un futuro lleno de oportunidades.</p>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
-      <div class="celebration-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="cap">🎓</div>
-        <span class="art-star star-a">✦</span><span class="art-star star-b">✧</span>
-        <span class="art-star star-c">✦</span><span class="art-star star-d">✧</span>
-      </div>
-    </section>
+<!-- =========================
+     PORTADA
+========================= -->
 
-    <section class="message-card">
-      <div class="card-label">UN MENSAJE ESPECIAL PARA TI</div>
-      <h2>¡Felicidades, futura agente de cambio!</h2>
-      <p>
-        Hoy celebramos con muchísima alegría tu <strong>graduación como Licenciada en Trabajo Social</strong>.
-        Este logro representa años de dedicación, aprendizaje, sacrificios y perseverancia.
-        Elegiste una profesión que transforma realidades, acompaña a las personas y construye
-        una sociedad más justa y solidaria. Que nunca pierdas esa sensibilidad y vocación
-        que te hacen especial.
-      </p>
-      <div class="divider"><span>✦</span></div>
-      <h2 class="english-title">And that's not all…</h2>
-      <p>
-        También quiero felicitarte por obtener tu <strong>certificado de idioma inglés</strong>.
-        Es una muestra más de tu disciplina y de tus ganas de seguir creciendo.
-        Cada nuevo conocimiento abre puertas y te acerca a oportunidades aún más grandes.
-      </p>
-      <p class="closing">
-        Que este sea solo el comienzo de una etapa maravillosa. Confía en todo lo que eres
-        capaz de conseguir. ¡Estoy muy orgulloso/a de ti y deseo que sigas brillando!
-      </p>
-      <p class="signature">Con mucho cariño <span>♥</span></p>
-    </section>
+<header class="hero">
 
-    <section class="achievements">
-      <article class="achievement">
-        <div class="achievement-icon">⚖️</div>
-        <div><span>UN GRAN PASO</span><h3>Licenciatura en Trabajo Social</h3><p>Una profesión para escuchar, acompañar y transformar.</p></div>
-      </article>
-      <article class="achievement">
-        <div class="achievement-icon">🌎</div>
-        <div><span>ANOTHER ACHIEVEMENT</span><h3>English Language Certificate</h3><p>Una nueva herramienta para llegar más lejos.</p></div>
-      </article>
-    </section>
+    <div class="hero-content">
 
-    <footer>
-      <p>El mundo necesita personas con tu corazón y tus ganas de cambiarlo.</p>
-      <div class="footer-stars">✦　✧　✦</div>
-    </footer>
-  </main>
-  <div class="confetti-layer" aria-hidden="true"></div>
-  <button class="celebrate-button" id="celebrateButton" type="button">Celebrar otra vez ✨</button>
-  <script src="script.js"></script>
-</body>
-</html>
+        <div class="eyebrow">
+            ✦ Un día para recordar ✨ 
+        </div>
+
+        <h1>
+            ¡Lo lograste,
+            <span>NoeLi! ✦</span>
+        </h1>
+
+        <div class="hero-decoration">
+            🎓 ✨ 🌌
+        </div>
+
+        <p class="hero-subtitle">
+            Hay personas que hacen que el mundo sea
+            un lugar más bonito. Hoy quiero celebrar
+            a una de ellas: tú, tus sueños y todo
+            lo maravilloso que has conseguido.
+        </p>
+
+        <a href="#logros" class="hero-button">
+            DISCOVER YOUR UNIVERSE ↓
+        </a>
+
+    </div>
+
+</header>
+
+<main>
+
+<!-- =========================
+     LOGROS
+========================= -->
+
+<section id="logros" class="container">
+
+    <div class="section-heading reveal">
+
+        <div class="eyebrow-text">
+            YOUR BEAUTIFUL JOURNEY
+        </div>
+
+        <h2>Dos sueños cumplidos</h2>
+
+        <p>
+            Cada esfuerzo te acercó a este momento.
+            Hoy celebramos tu historia y tu futuro.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <!-- TRABAJO SOCIAL -->
+
+        <article class="card reveal">
+
+            <div class="card-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     role="img"
+                     aria-label="Birrete de graduación">
+
+                    <path d="M2 10l10-6 10 6-10 6-10-6z"/>
+                    <path d="M6 12.5V17c4 2.5 8 2.5 12 0v-4.5"/>
+                    <path d="M22 10v6"/>
+
+                </svg>
+
+            </div>
+
+            <div class="card-number">
+                Primer gran logro
+            </div>
+
+            <h3>Licenciatura en Trabajo Social</h3>
+
+            <p>
+                ¡Lo conseguiste-- NoeLi!!!!
+
+                Hoy celebramos tu graduación y el comienzo
+                de una nueva etapa profesional.
+
+                Tu empatía, vocación de servicio y
+                compromiso con la sociedad son cualidades
+                que harán la diferencia en muchas vidas.
+
+                Estoy segura de que serás una profesional
+                extraordinaria.
+            </p>
+
+            <span class="highlight">
+                Your dreams are becoming reality. 💜
+            </span>
+
+        </article>
+
+        <!-- INGLÉS -->
+
+        <article class="card reveal">
+
+            <div class="card-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     role="img"
+                     aria-label="Globo terráqueo">
+
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M2 12h20"/>
+                    <path d="M12 2a15 15 0 0 1 0 20"/>
+                    <path d="M12 2a15 15 0 0 0 0 20"/>
+
+                </svg>
+
+            </div>
+
+            <div class="card-number">
+                Segundo gran logro
+            </div>
+
+            <h3>Certificado de Inglés</h3>
+
+            <p>
+                ¡Congratulations!
+                
+                ¡También felicidades por conseguir tu certificación en el idioma inglés! 
+                Este logro refleja tu constancia, disciplina y ganas de seguir creciendo.
+Cada palabra aprendida representa una nueva oportunidad, una puerta abierta y un horizonte 
+                más amplio para tu futuro.       
+
+              
+            </p>
+
+            <span class="highlight">
+                The world is waiting for you! 🌍
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     MENSAJE PRINCIPAL
+========================= -->
+
+<section class="message">
+
+    <div class="message-inner reveal">
+
+        <div class="message-decoration">
+            ✦ 💜 ✦
+        </div>
+
+        <h2>To my dearest friend...</h2>
+
+        <p>
+            NoeLi, hoy quiero recordarte
+            lo increíble que eres y lo orgullosa
+            que puedes sentirte de ti misma.
+
+            <br><br>
+
+            No ha sido un camino sencillo. Detrás
+            de estos logros existen esfuerzos,
+            sacrificios, momentos difíciles y muchas
+            ganas de no rendirte.
+
+            <br><br>
+
+            Hoy tienes un título que representa
+            tu vocación por ayudar a los demás
+            y un certificado que demuestra que
+            tus ganas de aprender no tienen fronteras.
+
+            <br><br>
+
+            Espero que nunca dejes de creer en ti,
+            que sigas persiguiendo tus sueños y que
+            encuentres felicidad en cada paso de tu camino.
+
+            <br><br>
+
+            Como una estrella que brilla incluso
+            en la noche más oscura, nunca olvides
+            todo lo que eres capaz de lograr.
+
+            <br><br>
+
+            ¡Estoy muy feliz por ti! 
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     TAEHYUNG
+========================= -->
+
+<section class="v-section reveal">
+
+    <div class="v-content">
+
+        <div class="v-symbol">V</div>
+
+        <h2>A little touch of Taehyung 💜</h2>
+
+        <p>
+            Porque hay artistas que acompañan nuestros
+            momentos especiales y convierten la música
+            en recuerdos inolvidables.
+
+            <br><br>
+
+            Que esta nueva etapa de tu vida tenga
+            la magia, la belleza y la inspiración
+            que encuentras en aquello que tanto te gusta.
+
+            <br><br>
+
+            Keep dreaming, keep shining.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     PIED PIPER
+========================= -->
+
+<section class="song-section">
+
+    <div class="song-card reveal">
+
+        <div class="song-label">
+            A SONG JUST FOR THIS MOMENT
+        </div>
+
+        <div class="song-icon">🎶</div>
+
+        <h2>Pied Piper</h2>
+
+        <h3>BTS · LOVE YOURSELF 承 'HER'</h3>
+
+        <p>
+            Hay canciones que tienen un lugar especial
+            en nuestro corazón.
+
+            Y si Pied Piper es una de tus favoritas,
+            tenía que estar presente en esta pequeña
+            celebración.
+
+            Que la música siga acompañándote en cada
+            aventura, en cada sueño y en cada nuevo
+            comienzo.
+
+            <br><br>
+
+            Esta vez, la protagonista de la historia
+            eres tú. ✨
+        </p>
+
+        <div class="song-divider">
+            ✦ · ✧ · ✦
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     SIETE ESTRELLAS
+========================= -->
+
+<section class="seven-section reveal">
+
+    <div style="font-size:30px;">💜</div>
+
+    <h2>Seven stars, one universe</h2>
+
+    <div class="stars-row"
+         aria-label="Siete estrellas en representación de BTS">
+
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+
+    </div>
+
+    <p>
+        Siete estrellas, un mismo universo y millones
+        de sueños.
+
+        Que nunca pierdas esa ilusión por descubrir
+        cosas nuevas y que siempre tengas motivos
+        para seguir brillando.
+
+        Así como cada estrella tiene su propia luz,
+        tú tienes una esencia que te hace única.
+    </p>
+
+    <div style="color:#7045a0; font-size:20px;">
+        Borahae, amiga. 💜
+    </div>
+
+</section>
+
+<!-- =========================
+     FRASE INSPIRADORA
+========================= -->
+
+<section class="quote reveal">
+
+    <blockquote>
+        "La educación es el arma más poderosa
+        que puedes usar para cambiar el mundo".
+    </blockquote>
+
+    <cite>— Nelson Mandela</cite>
+
+</section>
+
+<!-- =========================
+     MENSAJE SECRETO
+========================= -->
+
+<section class="surprise">
+
+    <h2>A little surprise for you 💌</h2>
+
+    <p>
+        Hay 
